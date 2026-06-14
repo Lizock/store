@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #fff5f8;
+  --color-rose-sidebar: #fde8f0;
+  --color-bubblegum: #f4a7c3;
+  --color-mint: #b5e8d5;
+  --color-card-border: #f9d7e8;
+  --color-plum: #4a3040;
+  --color-plum-muted: #9e7a8a;
+
+  --font-display: "Nunito", sans-serif;
+  --font-body: "Quicksand", sans-serif;
+
+  --shadow-soft: 0 4px 20px rgba(74, 48, 64, 0.08);
+  --shadow-lift: 0 12px 32px rgba(74, 48, 64, 0.14);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-blush);
+  color: var(--color-plum);
+  font-family: var(--font-body);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  animation: fadeSlideUp 0.45s ease-out both;
+}
