@@ -1,5 +1,5 @@
 const ICONS = {
-  all: { src: "/icons/paw.svg", alt: "All pets" },
+  all: { src: "/favicon.png", alt: "All pets" },
   kitten: { src: "/icons/cat.svg", alt: "Kitten" },
   puppy: { src: "/icons/dog.svg", alt: "Puppy" },
   bunny: { src: "/icons/bunny.svg", alt: "Bunny" },

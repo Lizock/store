@@ -5,7 +5,6 @@ import SortBar from "../components/SortBar";
 import PetGallery from "../components/PetGallery";
 import PetDetailModal from "../components/PetDetailModal";
 import { filterAndSortPets } from "../utils/petUtils";
-import { PawIcon } from "../components/icons/PetTypeIcon";
 
 export default function HomePage() {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -21,7 +20,12 @@ export default function HomePage() {
     <div className="min-h-screen bg-blush">
       <header className="border-b border-card-border bg-white/70 px-4 py-5 shadow-soft backdrop-blur-sm sm:px-6">
         <h1 className="flex items-center gap-2 font-display text-2xl font-extrabold text-plum sm:text-3xl">
-          <PawIcon className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <img
+            src="/favicon.png"
+            alt=""
+            aria-hidden="true"
+            className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
+          />
           Petal Pet Shop
         </h1>
       </header>
