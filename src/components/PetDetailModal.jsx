@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import PetTypeIcon from "./icons/PetTypeIcon";
 
-export default function PetDetailModal({ pet, onClose }) {
+export default function PetDetailModal({ pet, onClose, onAdopt }) {
   useEffect(() => {
     if (!pet) return undefined;
 
@@ -89,6 +89,7 @@ export default function PetDetailModal({ pet, onClose }) {
             </p>
             <button
               type="button"
+              onClick={() => onAdopt(pet)}
               className="btn-surface-accent rounded-2xl px-6 py-3 font-display text-sm font-bold shadow-soft"
             >
               Adopt {pet.name}

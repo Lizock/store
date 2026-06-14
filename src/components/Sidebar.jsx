@@ -18,14 +18,21 @@ export default function Sidebar({ activeFilter, onFilterChange }) {
         {FILTERS.map(({ id, label }) => {
           const isActive = activeFilter === id;
 
+          const buttonClass =
+            id === "all"
+              ? isActive
+                ? "btn-all-pets-active shadow-soft"
+                : "btn-all-pets"
+              : isActive
+                ? "btn-surface-accent shadow-soft"
+                : "btn-surface-light";
+
           return (
             <button
               key={id}
               type="button"
               onClick={() => onFilterChange(id)}
-              className={`flex shrink-0 items-center gap-2 rounded-2xl px-4 py-3 text-left font-body text-sm font-semibold ${
-                isActive ? "btn-surface-accent shadow-soft" : "btn-surface-light"
-              }`}
+              className={`flex shrink-0 items-center gap-2 rounded-2xl px-4 py-3 text-left font-body text-sm font-semibold ${buttonClass}`}
             >
               <PetTypeIcon type={id} />
               {label}

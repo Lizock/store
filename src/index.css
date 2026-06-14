@@ -13,8 +13,9 @@
   --font-display: "Nunito", sans-serif;
   --font-body: "Quicksand", sans-serif;
 
-  --shadow-soft: 0 4px 20px rgba(74, 48, 64, 0.08);
-  --shadow-lift: 0 12px 32px rgba(74, 48, 64, 0.14);
+  --shadow-soft: 0 4px 20px rgba(244, 167, 195, 0.35);
+  --shadow-lift: 0 12px 32px rgba(244, 140, 180, 0.4);
+  --shadow-card-hover: 0 24px 56px rgba(244, 120, 170, 0.55);
 }
 
 body {
@@ -62,6 +63,40 @@ body {
   box-shadow: var(--shadow-lift);
 }
 
+.btn-all-pets {
+  background-color: #ffffff;
+  color: var(--color-plum);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-all-pets:hover {
+  background-color: #6b46a8;
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 12px 32px rgba(107, 70, 168, 0.55);
+}
+
+.btn-all-pets-active {
+  background-color: #6b46a8;
+  color: #ffffff;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-all-pets-active:hover {
+  background-color: var(--color-plum);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 12px 32px rgba(74, 48, 64, 0.55);
+}
+
 .btn-surface-accent {
   background-color: var(--color-bubblegum);
   color: #ffffff;
@@ -72,4 +107,16 @@ body {
   color: #ffffff;
   transform: scale(1.06);
   box-shadow: var(--shadow-lift);
+}
+
+.pet-card {
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pet-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
 }

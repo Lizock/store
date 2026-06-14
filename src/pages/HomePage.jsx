@@ -4,17 +4,31 @@ import Sidebar from "../components/Sidebar";
 import SortBar from "../components/SortBar";
 import PetGallery from "../components/PetGallery";
 import PetDetailModal from "../components/PetDetailModal";
+import WelcomeModal from "../components/WelcomeModal";
 import { filterAndSortPets } from "../utils/petUtils";
 
 export default function HomePage() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [sortBy, setSortBy] = useState("name");
   const [selectedPet, setSelectedPet] = useState(null);
+  const [adoptedPetIds, setAdoptedPetIds] = useState([]);
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  const availablePets = useMemo(
+    () => pets.filter((pet) => !adoptedPetIds.includes(pet.id)),
+    [adoptedPetIds],
+  );
 
   const filteredPets = useMemo(
-    () => filterAndSortPets(pets, activeFilter, sortBy),
-    [activeFilter, sortBy],
+    () => filterAndSortPets(availablePets, activeFilter, sortBy),
+    [availablePets, activeFilter, sortBy],
   );
+
+  const handleAdopt = (pet) => {
+    setAdoptedPetIds((prev) => [...prev, pet.id]);
+    setSelectedPet(null);
+    setShowWelcome(true);
+  };
 
   return (
     <div className="min-h-screen bg-blush">
@@ -46,7 +60,13 @@ export default function HomePage() {
         </main>
       </div>
 
-      <PetDetailModal pet={selectedPet} onClose={() => setSelectedPet(null)} />
+      <PetDetailModal
+        pet={selectedPet}
+        onClose={() => setSelectedPet(null)}
+        onAdopt={handleAdopt}
+      />
+
+      {showWelcome && <WelcomeModal onClose={() => setShowWelcome(false)} />}
     </div>
   );
 }

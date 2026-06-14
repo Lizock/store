@@ -5,7 +5,7 @@ export default function PetCard({ pet, onClick, animationDelay = 0 }) {
 
   return (
     <article
-      className="animate-card-enter cursor-pointer overflow-hidden rounded-2xl border-2 border-card-border bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift"
+      className="pet-card animate-card-enter cursor-pointer overflow-hidden rounded-2xl border-2 border-card-border bg-white"
       style={{ animationDelay: `${animationDelay}ms` }}
       onClick={() => onClick(pet)}
       onKeyDown={(event) => {
