@@ -40,7 +40,7 @@ export default function PetDetailModal({ pet, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 font-display text-lg text-plum shadow-soft transition hover:bg-bubblegum hover:text-white"
+          className="btn-surface-light absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full font-display text-lg shadow-soft"
           aria-label="Close"
         >
           ×
@@ -89,7 +89,7 @@ export default function PetDetailModal({ pet, onClose }) {
             </p>
             <button
               type="button"
-              className="rounded-2xl bg-bubblegum px-6 py-3 font-display text-sm font-bold text-white shadow-soft transition hover:opacity-90"
+              className="btn-surface-accent rounded-2xl px-6 py-3 font-display text-sm font-bold shadow-soft"
             >
               Adopt {pet.name}
             </button>

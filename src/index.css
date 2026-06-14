@@ -4,6 +4,7 @@
   --color-blush: #fff5f8;
   --color-rose-sidebar: #fde8f0;
   --color-bubblegum: #f4a7c3;
+  --color-bubblegum-dark: #d96d96;
   --color-mint: #b5e8d5;
   --color-card-border: #f9d7e8;
   --color-plum: #4a3040;
@@ -37,4 +38,38 @@ body {
 
 .animate-card-enter {
   animation: fadeSlideUp 0.45s ease-out both;
+}
+
+.btn-surface-light,
+.btn-surface-accent {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn-surface-light {
+  background-color: #ffffff;
+  color: var(--color-plum);
+}
+
+.btn-surface-light:hover {
+  background-color: var(--color-bubblegum);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-surface-accent {
+  background-color: var(--color-bubblegum);
+  color: #ffffff;
+}
+
+.btn-surface-accent:hover {
+  background-color: var(--color-plum);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: var(--shadow-lift);
 }

@@ -23,10 +23,8 @@ export default function Sidebar({ activeFilter, onFilterChange }) {
               key={id}
               type="button"
               onClick={() => onFilterChange(id)}
-              className={`flex shrink-0 items-center gap-2 rounded-2xl px-4 py-3 text-left font-body text-sm font-semibold transition-all ${
-                isActive
-                  ? "bg-bubblegum text-white shadow-soft"
-                  : "bg-white text-plum hover:shadow-soft"
+              className={`flex shrink-0 items-center gap-2 rounded-2xl px-4 py-3 text-left font-body text-sm font-semibold ${
+                isActive ? "btn-surface-accent shadow-soft" : "btn-surface-light"
               }`}
             >
               <PetTypeIcon type={id} />

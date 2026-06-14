@@ -20,7 +20,7 @@ export default function SortBar({ sortBy, onSortChange }) {
         id="sort-by"
         value={sortBy}
         onChange={(event) => onSortChange(event.target.value)}
-        className="min-w-[220px] rounded-2xl border-2 border-card-border bg-white px-4 py-2.5 font-body text-sm text-plum shadow-soft outline-none transition focus:border-bubblegum"
+        className="btn-surface-light min-w-[220px] cursor-pointer rounded-2xl border-2 border-card-border px-4 py-2.5 font-body text-sm shadow-soft outline-none focus:border-bubblegum"
       >
         {SORT_OPTIONS.map(({ value, label }) => (
           <option key={value} value={value}>
